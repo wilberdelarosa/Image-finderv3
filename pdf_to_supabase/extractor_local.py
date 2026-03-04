@@ -32,10 +32,21 @@ def sanitize_filename(name):
     n = unicodedata.normalize('NFKD', name).encode('ASCII', 'ignore').decode('utf-8')
     return "".join([c if c.isalnum() else "_" for c in n])[:40]
 
+def get_category(nombre):
+    """Categorización básica por palabras clave."""
+    n = nombre.upper()
+    if any(k in n for k in ["REFRIGERADORA", "NEVERA", "MINIBAR", "VITRINA", "FREEZER", "CONGELADOR"]):
+        return "Refrigeración"
+    if any(k in n for k in ["ABANICO", "VENTILADOR", "AIRE", "ACONDICIONADOR", "AIR"]):
+        return "Climatización"
+    if any(k in n for k in ["LICUADORA", "BATIDORA", "EXTRACTOR", "CAFETERA", "ESTUFA", "COCINA", "OVEN", "HORNO", "FREIDORA", "AIR FRYER", "SARTEN", "TOSTADORA", "PLANCHA"]):
+        return "Cocina"
+    return "Otros"
+
 def extract_page_products(doc, page_num):
     page = doc[page_num]
     
-    # 1. Obtener todas las imágenes y sus bboxes
+    # 1. Obtener todas las imágenes y sus bboxes mediante get_image_info
     img_list = page.get_image_info(hashes=False)
     # 2. Obtener todos los bloques de texto
     text_blocks = page.get_text("blocks")
@@ -44,14 +55,12 @@ def extract_page_products(doc, page_num):
     
     for i, img_info in enumerate(img_list):
         img_bbox = fitz.Rect(img_info["bbox"])
-        xref = img_info["xref"]
         
         # Filtrar mini-imágenes
-        if img_bbox.width < 40 or img_bbox.height < 40:
+        if img_bbox.width < 50 or img_bbox.height < 50:
             continue
             
         # 3. Heurística de búsqueda de texto: encontrar el bloque más cercano debajo
-        # o que contenga la descripción.
         best_text = "Producto sin descripción"
         min_dist = 9999
         
@@ -61,30 +70,34 @@ def extract_page_products(doc, page_num):
             
             # El texto suele estar debajo. Distancia vertical desde bottom img a top text.
             dist_v = text_bbox.y0 - img_bbox.y1
-            # Alineación horizontal (solapamiento o cercanía de centros x)
+            # Alineación horizontal de centros
             dist_h = abs((text_bbox.x0 + text_bbox.x1)/2 - (img_bbox.x0 + img_bbox.x1)/2)
             
-            # Preferencia: debajo de la imagen (dist_v > -20 y < 150) y relativamente alineado
-            if -30 < dist_v < 180 and dist_h < 150:
+            # Preferencia: debajo de la imagen y alineado
+            if -20 < dist_v < 180 and dist_h < 150:
                 if dist_v < min_dist:
                     min_dist = dist_v
                     best_text = content
         
-        # 4. Procesar el texto para separar Nombre de Descripción
+        # 4. Procesar el texto
         lines = [l.strip() for l in best_text.split("\n") if l.strip()]
         if len(lines) >= 1:
+            # Si el texto es muy corto o es una "página de", lo ignoramos
+            if "Página" in best_text and len(best_text) < 20:
+                continue
+            
+            # Limpiar nombre (algunos empiezan con "Modelo:")
             nombre = lines[0].replace("Modelo:", "").strip()
-            # Si hay más líneas, unirlas como descripción
+            if not nombre:
+                nombre = f"Producto P{page_num+1}_{i}"
             descripcion = " ".join(lines[1:]) if len(lines) > 1 else ""
         else:
-            nombre = f"Producto P{page_num+1}_{i}"
-            descripcion = ""
+            continue
             
-        # 5. Extraer la imagen real
+        # 5. Renderizar el área de la imagen directamente (V4 clipping)
         try:
-            base_img = doc.extract_image(xref)
-            img_bytes = base_img["image"]
-            img_pil = Image.open(BytesIO(img_bytes)).convert("RGB")
+            pix = page.get_pixmap(clip=img_bbox, matrix=fitz.Matrix(2, 2))
+            img_pil = Image.open(BytesIO(pix.tobytes())).convert("RGB")
             
             buf = BytesIO()
             img_pil.save(buf, format="PNG")
@@ -94,7 +107,8 @@ def extract_page_products(doc, page_num):
                 "nombre": nombre,
                 "descripcion": descripcion,
                 "png_bytes": png_bytes,
-                "page": page_num + 1
+                "page": page_num + 1,
+                "categoria": get_category(nombre)
             })
         except:
             continue
@@ -102,12 +116,19 @@ def extract_page_products(doc, page_num):
     return extracted
 
 def clean_and_sync():
-    print("🚀 Iniciando Extracción Local Determinística (Sin Cuotas)")
+    print("🚀 Iniciando Extracción V4 (Clipping + Mapeo Espacial)")
     doc = fitz.open(PDF_PATH)
     
     # Limpiar Supabase
-    print("🧹 Limpiando base de datos...")
-    supabase.table(SUPABASE_TABLE).delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+    print("🧹 Limpiando base de datos y storage...")
+    try:
+        supabase.table(SUPABASE_TABLE).delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+        files = supabase.storage.from_(SUPABASE_BUCKET).list()
+        if files:
+            names = [f["name"] for f in files]
+            supabase.storage.from_(SUPABASE_BUCKET).remove(names)
+    except:
+        pass
     
     total = 0
     for p_num in range(len(doc)):
@@ -115,7 +136,8 @@ def clean_and_sync():
         products = extract_page_products(doc, p_num)
         
         for prod in products:
-            fname = f"local_p{prod['page']}_{sanitize_filename(prod['nombre'])}.png"
+            safe_name = sanitize_filename(prod["nombre"])
+            fname = f"v4_p{prod['page']}_{total}_{safe_name}.png"
             
             try:
                 # Upload Storage
@@ -130,16 +152,17 @@ def clean_and_sync():
                 supabase.table(SUPABASE_TABLE).insert({
                     "nombre": prod["nombre"],
                     "descripcion": prod["descripcion"],
-                    "imagen_url": url
+                    "imagen_url": url,
+                    "categoria": prod["categoria"]
                 }).execute()
                 
                 total += 1
-                print(f"  ✅ {prod['nombre'][:40]}...")
+                print(f"  ✅ [{total}] {prod['nombre'][:40]} ({prod['categoria']})")
             except Exception as e:
                 print(f"  ❌ Error en {prod['nombre']}: {e}")
                 
     doc.close()
-    print(f"\n🎉 Sincronización completa. {total} productos procesados localmente.")
+    print(f"\n🎉 Sincronización completa. {total} productos procesados con éxito.")
 
 if __name__ == "__main__":
     clean_and_sync()
