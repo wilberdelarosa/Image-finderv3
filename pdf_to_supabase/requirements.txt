@@ -1,0 +1,8 @@
+PyMuPDF
+pdf2image
+supabase
+google-genai
+pillow
+python-dotenv
+numpy
+opencv-python-headless

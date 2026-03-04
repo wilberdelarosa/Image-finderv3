@@ -1,0 +1,202 @@
+[
+  {
+    "page": 1,
+    "index": 0,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas verdes, rejilla negra, base circular negra con detalles en verde, mástil negro.",
+    "image_file": "p1_00_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 1,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas naranjas, rejilla negra, base circular negra con detalles en naranja, mástil negro.",
+    "image_file": "p1_01_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 2,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas fucsia, rejilla negra, base circular negra con detalles en fucsia, mástil negro con sección plateada.",
+    "image_file": "p1_02_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 3,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas azules, rejilla negra, base circular negra con detalles en azul, mástil negro.",
+    "image_file": "p1_03_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 4,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas verdes, rejilla negra, base circular negra con detalles en verde, mástil negro.",
+    "image_file": "p1_04_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 5,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas naranjas, rejilla negra, base circular negra con detalles en naranja, mástil negro.",
+    "image_file": "p1_05_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 6,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas azul turquesa, rejilla negra, base circular negra con detalles en azul turquesa, mástil negro.",
+    "image_file": "p1_06_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 7,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas plateadas, rejilla metálica, base circular negra, mástil negro con panel de control.",
+    "image_file": "p1_07_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 8,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas fucsia, rejilla negra, base circular negra con detalles en fucsia, mástil negro.",
+    "image_file": "p1_08_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 9,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas azules, rejilla negra, base circular negra con detalles en azul, mástil negro.",
+    "image_file": "p1_09_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 1,
+    "index": 10,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Aspas negras, rejilla negra, base en forma de cruz negra, mástil negro con panel de control.",
+    "image_file": "p1_10_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 0,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Color negro con detalles en fucsia, rejilla metálica, 3 aspas, base circular.",
+    "image_file": "p2_00_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 1,
+    "nombre": "Abanico de Caja",
+    "descripcion": "Color negro, formato rectangular, rejilla frontal, 5 aspas.",
+    "image_file": "p2_01_Abanico_de_Caja.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 2,
+    "nombre": "Abanico de Pedestal Industrial",
+    "descripcion": "Color negro, rejilla metálica, 3 aspas metálicas, base redonda. Grande.",
+    "image_file": "p2_02_Abanico_de_Pedestal_Industrial.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 3,
+    "nombre": "Plancha de Vapor",
+    "descripcion": "Color blanco con detalles en azul y negro, selector de temperatura, suela gris.",
+    "image_file": "p2_03_Plancha_de_Vapor.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 4,
+    "nombre": "Plancha de Vapor",
+    "descripcion": "Color blanco con detalles en fucsia, selector de temperatura, botón de rociado, nivel de agua visible.",
+    "image_file": "p2_04_Plancha_de_Vapor.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 5,
+    "nombre": "Batidora de Pedestal",
+    "descripcion": "Color blanco con detalles en azul, 7 velocidades, incluye tazón de plástico blanco y ganchos de amasar.",
+    "image_file": "p2_05_Batidora_de_Pedestal.png",
+    "size": "252x252"
+  },
+  {
+    "page": 2,
+    "index": 6,
+    "nombre": "Abanico de Pedestal",
+    "descripcion": "Color blanco, rejilla plástica, 5 aspas, panel de control digital, base redonda.",
+    "image_file": "p2_06_Abanico_de_Pedestal.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 7,
+    "nombre": "Abanico de Pedestal Industrial",
+    "descripcion": "Color negro, rejilla metálica, 3 aspas metálicas, base redonda. Grande.",
+    "image_file": "p2_07_Abanico_de_Pedestal_Industrial.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 8,
+    "nombre": "Sistema de Sonido Torres",
+    "descripcion": "Par de bocinas tipo torre en color negro con detalles plateados y rojos en los altavoces, logo Premier.",
+    "image_file": "p2_08_Sistema_de_Sonido_Torres.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 9,
+    "nombre": "Cafetera Percoladora",
+    "descripcion": "Color blanco con diseño floral de colores (naranja, azul, rojo), base negra, con asa y boquilla.",
+    "image_file": "p2_09_Cafetera_Percoladora.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 10,
+    "nombre": "Imagen no disponible",
+    "descripcion": "Imagen de marcador de posición con una X roja, producto no identificable.",
+    "image_file": "p2_10_Imagen_no_disponible.png",
+    "size": "15x17"
+  },
+  {
+    "page": 2,
+    "index": 11,
+    "nombre": "Abanico de Techo",
+    "descripcion": "Color blanco con 3 aspas, motor con detalle dorado.",
+    "image_file": "p2_11_Abanico_de_Techo.png",
+    "size": "252x189"
+  },
+  {
+    "page": 2,
+    "index": 12,
+    "nombre": "Cafetera Eléctrica",
+    "descripcion": "Color blanco, jarra de vidrio con asa, filtro cónico, indicador de nivel de agua lateral, interruptor de encendido/apagado.",
+    "image_file": "p2_12_Cafetera_Eléctrica.png",
+    "size": "500x375"
+  },
+  {
+    "page": 2,
+    "index": 13,
+    "nombre": "Batidora de Mano",
+    "descripcion": "Color blanco con detalles en azul, 7 velocidades, incluye varillas batidoras.",
+    "image_file": "p2_13_Batidora_de_Mano.png",
+    "size": "252x189"
+  }
+]
