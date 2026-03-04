@@ -1,0 +1,9 @@
+.venv/
+.env
+catalogo a buscar imagenes/.env
+catalogo-web/.env
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+dist/
