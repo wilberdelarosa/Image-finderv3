@@ -57,12 +57,33 @@ function App() {
   }, [])
 
   async function fetchModules() {
-    const response = await fetch('/api/documents')
-    const payload = await response.json()
-    const docs = (payload?.documents || []) as DocumentModule[]
-    setModules(docs)
-    if (!activeModuleId && docs.length > 0) {
-      setActiveModuleId(docs[0].id)
+    try {
+      const response = await fetch('/api/documents')
+      if (!response.ok) throw new Error('Local API failed')
+      const payload = await response.json()
+      const docs = (payload?.documents || []) as DocumentModule[]
+      setModules(docs)
+      setActiveModuleId((prev) => {
+        if (!prev && docs.length > 0) return docs[0].id
+        return prev
+      })
+    } catch (error) {
+      // Fallback para Vercel: cargar segmentos desde Supabase
+      const { data, error: err } = await supabase.from('catalogo_segmentos').select('*')
+      if (!err && data) {
+        const docs = data.map((seg) => ({
+          id: seg.id || seg.codigo,
+          name: seg.nombre || seg.codigo,
+          fullPath: seg.descripcion || 'Vercel Deployment',
+          segmentCode: seg.codigo,
+          status: { status: 'success' },
+        })) as DocumentModule[]
+        setModules(docs)
+        setActiveModuleId((prev) => {
+          if (!prev && docs.length > 0) return docs[0].id
+          return prev
+        })
+      }
     }
   }
 
@@ -117,6 +138,8 @@ function App() {
     }
   }
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const activeModule = useMemo(
     () => modules.find((item) => item.id === activeModuleId) || null,
     [modules, activeModuleId],
@@ -124,19 +147,40 @@ function App() {
 
   const activeProducts = useMemo(() => {
     if (!activeModule) return []
-    const bySegment = products.filter((p) => p.segmento_codigo === activeModule.segmentCode)
+    let bySegment = products.filter((p) => p.segmento_codigo === activeModule.segmentCode)
+    
+    if (searchTerm.trim()) {
+      const q = searchTerm.toLowerCase()
+      bySegment = bySegment.filter(p => 
+        (p.nombre && p.nombre.toLowerCase().includes(q)) ||
+        (p.descripcion && p.descripcion.toLowerCase().includes(q)) ||
+        (p.categoria && p.categoria.toLowerCase().includes(q))
+      )
+    }
     return bySegment
-  }, [products, activeModule])
+  }, [products, activeModule, searchTerm])
 
   const categories = useMemo(() => groupByCategory(activeProducts), [activeProducts])
 
   return (
     <div className="min-h-screen bg-[#050812] text-slate-100 p-6 md:p-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        <header className="flex flex-col gap-2">
-          <h1 className="text-2xl md:text-3xl font-bold">Extracción por módulos de documento</h1>
-          <p className="text-slate-400 text-sm">Cada documento PDF es un módulo. Dentro de cada módulo se muestran categorías y productos extraídos.</p>
-          {message && <p className="text-indigo-300 text-sm">{message}</p>}
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-2xl md:text-3xl font-bold">Extracción por módulos de documento</h1>
+            <p className="text-slate-400 text-sm">Cada documento PDF es un módulo. Dentro de cada módulo se muestran categorías y productos extraídos.</p>
+            {message && <p className="text-indigo-300 text-sm">{message}</p>}
+          </div>
+          
+          <div className="w-full md:w-72">
+            <input 
+              type="search" 
+              placeholder="Buscar producto, modelo..." 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full bg-[#0a1022] border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            />
+          </div>
         </header>
 
         {loading ? (
